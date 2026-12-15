@@ -9,7 +9,7 @@ export const dynamic = "force-static";
 const TREATMENTS: [string, string, string][] = [
     ["IVF (In Vitro Fertilisation)", "ivf", "Eggs retrieved and fertilised in the lab; the healthiest embryo transferred to the uterus. 3–4 weeks of active treatment."],
     ["Preimplantation Genetic Testing (PGT)", "pgt", "Embryos screened for chromosomal and genetic conditions before transfer. PGT-A, PGT-M and PGT-SR available."],
-    ["HSG (Hysterosalpingography)", "hsg", "A 15-minute outpatient X-ray that checks whether the fallopian tubes are open. No anaesthesia."],
+    ["HSG (Hysterosalpingography)", "hsg", "An outpatient X-ray that checks the uterine cavity outline and whether the fallopian tubes appear open. Apparent proximal blockage may need confirmation; discuss pain relief with the team."],
     ["Hysteroscopy and Laparoscopy", "hysteroscopy-laparoscopy", "Keyhole day-case surgery for polyps, fibroids, cysts, adhesions and endometriosis, with a fertility-first approach."],
     ["ICSI (Intracytoplasmic Sperm Injection)", "icsi", "A single sperm injected directly into each mature egg. 70–85% fertilisation rate per mature egg."],
     ["Surgical Sperm Retrieval (PESA, TESA, Micro TESE)", "surgical-sperm-retrieval", "Sperm retrieved directly from the reproductive tract in azoospermia. Micro TESE finds sperm in 40–60% of non-obstructive cases."],
