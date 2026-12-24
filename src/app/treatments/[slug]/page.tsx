@@ -630,12 +630,22 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const data = treatmentData[slug];
     if (!data) return {};
 
+    // Keep treatment titles <= 60 chars so PGT / Hysteroscopy titles don't
+    // truncate at 80+ chars under the 31-char root template suffix.
+    const rawTitle = data.seo.title.trim();
+    const displayTitle =
+        rawTitle.length <= 29
+            ? `${rawTitle} | Dr. Rashmi Agrawal IVF Centre`
+            : rawTitle.length <= 39
+                ? `${rawTitle} | Dr. Rashmi Agrawal`
+                : rawTitle;
+
     return {
-        title: data.seo.title,
+        title: { absolute: displayTitle },
         description: data.seo.description,
         alternates: { canonical: `/treatments/${slug}` },
         openGraph: {
-            title: data.seo.title,
+            title: displayTitle,
             description: data.seo.description,
             url: `/treatments/${slug}`,
             type: 'article',
@@ -643,7 +653,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         },
         twitter: {
             card: 'summary_large_image',
-            title: data.seo.title,
+            title: displayTitle,
             description: data.seo.description,
             images: [OG_IMAGE.url],
         },

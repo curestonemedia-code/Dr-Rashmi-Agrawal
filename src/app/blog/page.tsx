@@ -15,17 +15,25 @@ const TITLE = 'Fertility Blog';
 const DESCRIPTION =
     'Articles on IVF, ICSI, IUI, PCOS and fertility care, written and reviewed by Dr. Rashmi Agrawal — MBBS (Gold Medalist), MS OBGYN, FNB Reproductive Medicine.';
 
-export const metadata: Metadata = {
-    title: TITLE,
-    description: DESCRIPTION,
-    alternates: { canonical: '/blog' },
-    openGraph: { title: TITLE, description: DESCRIPTION, url: '/blog', type: 'website', images: [OG_IMAGE] },
-    twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [OG_IMAGE.url] },
-};
-
 type BlogListPageProps = {
     searchParams: Promise<{ page?: string; category?: string; q?: string }>;
 };
+
+export async function generateMetadata({ searchParams }: BlogListPageProps): Promise<Metadata> {
+    const resolved = await searchParams;
+    const pageNum = Number(resolved.page || '1') || 1;
+    const isFilteredOrPaginated =
+        pageNum > 1 || Boolean(resolved.category?.trim()) || Boolean(resolved.q?.trim());
+
+    return {
+        title: TITLE,
+        description: DESCRIPTION,
+        alternates: { canonical: '/blog' },
+        ...(isFilteredOrPaginated ? { robots: { index: false, follow: true } } : {}),
+        openGraph: { title: TITLE, description: DESCRIPTION, url: '/blog', type: 'website', images: [OG_IMAGE] },
+        twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [OG_IMAGE.url] },
+    };
+}
 
 export default async function BlogListPage({ searchParams }: BlogListPageProps) {
     const resolved = await searchParams;

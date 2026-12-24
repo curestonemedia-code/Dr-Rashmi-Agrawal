@@ -38,7 +38,16 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
     if (!post) return { title: 'Article Not Found' };
 
-    const title = post.seo?.metaTitle || post.title;
+    const rawTitle = (post.seo?.metaTitle || post.title).trim();
+    // Avoid appending the 31-char "| Dr. Rashmi Agrawal IVF Centre" root
+    // template onto blog titles, which pushed top articles to 74–82 chars and
+    // caused SERP truncation. Keep titles under ~60 chars cleanly.
+    const cleanTitle =
+        rawTitle
+            .replace(/\s*[|\u2013\u2014-]\s*Dr\.?\s*Rashmi\s+Agrawal(?:\s+IVF\s+Centre)?\s*$/i, '')
+            .trim() || rawTitle;
+    const displayTitle =
+        cleanTitle.length <= 39 ? `${cleanTitle} | Dr. Rashmi Agrawal` : cleanTitle;
     const description = post.seo?.metaDescription || post.excerpt || '';
     // The declared width/height must match the actual asset — claiming a
     // fixed 1200x630 while serving a Sanity cover image with its own real
@@ -50,11 +59,11 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     const url = `/blog/${post.slug}`;
 
     return {
-        title,
+        title: { absolute: displayTitle },
         description,
         alternates: { canonical: url },
         openGraph: {
-            title,
+            title: displayTitle,
             description,
             url,
             type: 'article',
@@ -64,7 +73,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
         },
         twitter: {
             card: 'summary_large_image',
-            title,
+            title: displayTitle,
             description,
             images: [image || OG_IMAGE.url],
         },
