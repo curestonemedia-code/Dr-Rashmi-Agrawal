@@ -81,14 +81,15 @@ body {
 ::-webkit-scrollbar { width: 0; height: 0; }
 html { scrollbar-width: none; }
 
-a { text-decoration: none; color: inherit; }
+@layer base {
+    a { text-decoration: none; color: inherit; }
+}
 
 /* Blog post body links.
-   The `a` rule above is unlayered, and unlayered CSS beats anything in a
-   cascade layer regardless of specificity — so Tailwind's `text-pink-600`
-   (which lives in @layer utilities, via @import "tailwindcss") silently lost
-   to `color: inherit`, and in-article links rendered bold grey instead of
-   pink. This rule is unlayered too and more specific, so it actually wins. */
+   Keeping `.blog-main-content a` explicit ensures in-article links always
+   render in brand pink with a soft underline regardless of surrounding prose
+   styles, while `@layer base` above lets Tailwind `text-*` utilities (like
+   `text-white` on CTA buttons) override `color: inherit` properly. */
 .blog-main-content a {
     color: var(--brand);
     text-decoration: underline;

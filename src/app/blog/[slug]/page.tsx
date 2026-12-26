@@ -172,8 +172,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                         and body below instead of sitting flush against the
                         article column's left edge. */}
                     <div className="max-w-3xl">
-                        <nav className="mb-6 flex gap-2 text-sm font-bold text-[#ef8b92] lg:hidden">
-                            <a href="tel:+919811775369" className="flex-1 rounded-xl border-2 border-[#ef8b92] py-3 text-center">
+                        <nav className="mb-6 flex gap-2 text-sm font-bold lg:hidden">
+                            <a href="tel:+919811775369" className="flex-1 rounded-xl border-2 border-[#ef8b92] py-3 text-center text-[#ef8b92]">
                                 Call Us
                             </a>
                             <a href="#blog-enquiry" className="flex-1 rounded-xl bg-[#ef8b92] py-3 text-center text-white">
