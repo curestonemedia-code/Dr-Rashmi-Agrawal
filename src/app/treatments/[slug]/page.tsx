@@ -9,8 +9,9 @@ import { OG_IMAGE } from '@/constants/site';
 type TextSection = { kind: 'text'; heading: string; paragraphs: string[] };
 type PointsSection = { kind: 'points'; heading: string; items: { title: string; description: string }[] };
 type StepsSection = { kind: 'steps'; heading: string; items: { step: string; title: string; description: string }[] };
+type TableSection = { kind: 'table'; heading: string; intro?: string; headers: string[]; rows: string[][] };
 type CostSection = { kind: 'cost'; heading: string; paragraph: string };
-type Section = TextSection | PointsSection | StepsSection | CostSection;
+type Section = TextSection | PointsSection | StepsSection | TableSection | CostSection;
 type HeroStat = { label: string; value: string; unit?: string };
 
 interface TreatmentEntry {
@@ -165,69 +166,103 @@ const treatmentData: Record<string, TreatmentEntry> = {
     },
     'hsg': {
         eyebrow: 'Diagnostic Imaging',
-        title: 'HSG test in Gurgaon: what your results mean.',
+        title: 'HSG test in Gurgaon: timing, prep & results.',
         seo: {
-            title: 'HSG Test in Gurgaon',
-            description: 'HSG test in Gurgaon: learn when it is done, what open or blocked tubes on the report mean, and which results need confirmation. Consult Dr. Rashmi Agrawal.',
+            title: 'HSG Test in Gurgaon: Timing, Preparation & Results',
+            description: 'Book an HSG test in Gurgaon with Dr. Rashmi Agrawal (Sector 27). Learn ideal cycle days (6 to 11), preparation checklist, pain relief, and report meaning.',
         },
-        heroDesc: 'A quick X-ray test that maps your fallopian tubes and uterine cavity in one visit.',
+        heroDesc: 'A quick outpatient X-ray test that checks fallopian tube patency and uterine cavity shape in one visit, personally interpreted by Dr. Rashmi Agrawal in Sector 27, Gurgaon.',
         heroStats: [
-            { label: 'Procedure Time', value: '15', unit: 'min' },
-            { label: 'Ideal Window', value: 'Day 6–11' },
-            { label: 'Pain relief', value: 'Discuss' },
+            { label: 'Procedure Time', value: '10-15', unit: 'min' },
+            { label: 'Ideal Window', value: 'Day 6-11' },
+            { label: 'Location', value: 'Sec 27', unit: 'GGN' },
             { label: 'Setting', value: 'Outpatient' },
         ],
         videoId: 'vCpsAUiHm38',
         sections: [
             {
                 kind: 'text',
-                heading: 'Overview',
+                heading: 'Overview: What Is an HSG Test?',
                 paragraphs: [
-                    'A hysterosalpingogram, almost always shortened to HSG, is an X-ray study that maps the inside of the uterus and shows whether the fallopian tubes are open. A fine catheter is passed through the cervix and an iodine-based contrast dye is slowly instilled. Because the dye is visible on X-ray, we can watch in real time as it fills the uterine cavity and then spills out of each tube into the abdomen.',
-                    'The study checks the outline of the uterine cavity and whether contrast spills through each fallopian tube. An unusual cavity outline can suggest a polyp, fibroid, adhesion or septum, but HSG alone does not establish every diagnosis. A blocked-looking tube may also need confirmation, especially when the apparent blockage is near the uterus: tubal spasm or catheter position can produce a false impression.',
-                    'HSG is usually scheduled after menstrual bleeding and before ovulation, commonly around cycle days 6 to 11. The team will check pregnancy possibility and screen for reasons to postpone the test, such as suspected pelvic infection. Tell them about a previous contrast reaction. The imaging itself is brief, but allow time for preparation and recovery.',
-                    'Cramping during contrast injection and light spotting afterwards are possible. Ask your treating team which pain medicine is safe for you and whether any sedation is planned; this determines whether you can drive home. Seek medical advice promptly for fever, worsening pelvic pain, heavy bleeding or unusual discharge afterwards.',
-                    'HSG is primarily a diagnostic test. Some studies report higher pregnancy rates after tubal flushing with oil-based contrast in selected patients, but this is not a guaranteed effect of every HSG. The contrast type, your fertility history and the rest of the workup matter.',
+                    'A hysterosalpingogram (HSG) is a specialised X-ray test that maps the inside of the uterus and checks whether both fallopian tubes are open. A slim catheter is gently guided through the cervix and an iodine-based contrast dye is instilled slowly. Because the dye shows clearly on live fluoroscopic X-ray, the doctor watches in real time as it outlines the uterine cavity and spills out of each fallopian tube.',
+                    'The study checks two vital fertility questions at once: whether the uterine cavity has a normal outline (or hints of a polyp, fibroid, adhesion, or septum) and whether each fallopian tube allows contrast to pass freely. A blocked-looking tube near the uterine corner sometimes needs confirmation because temporary tubal spasm or catheter angle can create a false block on a single film.',
+                    'HSG is scheduled after menstrual bleeding has completely stopped and before ovulation, typically on cycle days 6 to 11. Before the scan, the clinical team confirms there is no pregnancy possibility, screens for active pelvic infection, and checks any history of iodine or contrast allergy.',
+                    'Short period-like cramping during contrast injection and light spotting for 24 to 48 hours afterwards are common. Ask your treating team in advance about safe oral pain relief before the appointment and whether any sedation is planned. Seek medical advice promptly for fever, worsening pelvic pain, heavy bleeding, or foul-smelling discharge after the test.',
+                    'HSG is primarily a diagnostic test rather than a fertility treatment on its own. Some clinical studies report a modest rise in natural conception in selected patients following oil-based tubal flushing, though results depend on your full workup including ovulation and semen parameters.',
+                ]
+            },
+            {
+                kind: 'text',
+                heading: 'HSG Test in Gurgaon With Dr. Rashmi Agrawal',
+                paragraphs: [
+                    'At Dr. Rashmi Agrawal IVF Centre (Plot No. 522, near Supermarket, Sector 27, Gurugram, open Monday to Saturday from 10:00 AM to 6:00 PM), every HSG evaluation is planned around your menstrual cycle and interpreted directly alongside your ultrasound, AMH, and semen analysis reports.',
+                    'Rather than handing you an X-ray film without context, Dr. Rashmi Agrawal (DMC Reg. No. 76953) walks you through the images frame by frame, distinguishes true distal tubal blockage or hydrosalpinx from temporary proximal spasm, and maps out whether timed intercourse, IUI, hysteroscopy, or IVF is the safest next step for your case.',
+                ]
+            },
+            {
+                kind: 'table',
+                heading: 'HSG Test Preparation, Timing & Recovery Checklist',
+                intro: 'Review this quick checklist before booking your HSG appointment in Gurgaon so your scan stays smooth, comfortable, and accurate.',
+                headers: ['Stage', 'What to Plan', 'Key Safety Notes'],
+                rows: [
+                    ['Ideal Cycle Timing', 'Cycle Day 6 to Day 11 (after bleeding stops completely and before ovulation)', 'Call the clinic on Day 1 of your period to reserve your slot cleanly within this window.'],
+                    ['Before the Appointment', 'Eat a light meal; take doctor-approved pain relief 30 to 60 minutes prior if advised', 'Avoid unprotected intercourse between period end and the test; inform the team of any iodine allergy or pelvic infection.'],
+                    ['During the Procedure', '10 to 15 minutes total on the X-ray table (dye injection itself takes under 2 minutes)', 'Mild to moderate menstrual-like cramping is brief and settles quickly once the catheter is removed.'],
+                    ['After Going Home', 'Rest briefly, wear a sanitary pad (not a tampon) for light dye leak or spotting', 'Most patients return to desk work the same day; seek urgent review for fever, severe pain, or heavy bleeding.'],
                 ]
             },
             {
                 kind: 'steps',
-                heading: 'What Happens During the Test',
+                heading: 'What Happens Step by Step During an HSG',
                 items: [
-                    { step: '01', title: 'Timing and Preparation', description: 'Usually booked after your period and before ovulation. Confirm pregnancy possibility, infection symptoms, contrast reactions and pain relief with the team.' },
-                    { step: '02', title: 'Positioning', description: 'You lie on an X-ray table much as you would for a routine smear. A speculum is passed to visualise the cervix.' },
-                    { step: '03', title: 'Catheter Placement', description: 'A fine catheter is guided through the cervix. The team explains the planned pain relief; an incision is not needed.' },
-                    { step: '04', title: 'Contrast Injection', description: 'Iodine-based dye is instilled slowly. This is the point at which cramping is felt, and it lasts under a minute.' },
-                    { step: '05', title: 'Live Imaging', description: 'X-ray images are taken as the dye outlines the cavity and then spills from each tube into the abdomen.' },
-                    { step: '06', title: 'Going Home', description: 'After brief observation, most people go home the same day. Ask about driving if you have received sedation or feel unwell.' },
+                    { step: '01', title: 'Cycle Scheduling & Screening', description: 'Booked on cycle days 6 to 11 after bleeding stops. The clinical team confirms pregnancy exclusion, checks infection symptoms and contrast allergies, and reviews pain-relief timing.' },
+                    { step: '02', title: 'Comfortable Positioning', description: 'You lie on the X-ray table similar to a routine gynaecological check. A speculum is gently placed to visualise and clean the cervix.' },
+                    { step: '03', title: 'Slim Catheter Placement', description: 'A fine soft catheter is guided through the cervical opening. No cuts, stitches, or surgical incisions are involved.' },
+                    { step: '04', title: 'Slow Contrast Injection', description: 'Iodine-based dye is instilled slowly into the uterus. Brief period-like cramping may occur here and usually eases within a minute.' },
+                    { step: '05', title: 'Real-Time Fluoroscopy Films', description: 'Live X-ray images record how contrast fills the uterine cavity and spills out of the left and right fallopian tubes.' },
+                    { step: '06', title: 'Same-Day Discharge & Review', description: 'After short observation you head home the same day. Dr. Rashmi reviews your films and outlines the exact fertility next step.' },
                 ]
             },
             {
                 kind: 'points',
-                heading: 'What the Results Actually Mean',
+                heading: 'What Your HSG Report Results Mean',
                 items: [
-                    { title: 'Both tubes open', description: 'Contrast spill suggests both tubes are open. Ovulation, sperm and other fertility factors still need assessment.' },
-                    { title: 'One tube appears blocked', description: 'Pregnancy may still be possible through the open tube. The location of the apparent blockage and the rest of the workup guide follow-up.' },
-                    { title: 'Both tubes appear blocked', description: 'A report of blockage near the uterus can reflect temporary spasm and may need confirmation. If significant bilateral disease is confirmed, IVF or selected tubal treatment can be discussed.' },
-                    { title: 'Hydrosalpinx', description: 'A fluid-filled, swollen tube can affect fertility and IVF outcomes. A specialist will discuss whether treatment before embryo transfer is appropriate.' },
-                    { title: 'Filling defect in the cavity', description: 'May suggest a polyp, fibroid or adhesion. Ultrasound, saline sonography or hysteroscopy may be used to clarify the finding.' },
-                    { title: 'Uterine septum or abnormal shape', description: 'A congenital variation in cavity shape, which may be correctable surgically where it affects implantation.' },
+                    { title: 'Bilateral free spill (both tubes open)', description: 'Contrast passes smoothly through both tubes. Next steps focus on ovulation timing, ovarian reserve, and semen parameters.' },
+                    { title: 'Unilateral block (one tube open)', description: 'Natural conception or IUI may still be possible through the open tube, depending on age, sperm quality, and where the blockage sits.' },
+                    { title: 'Apparent bilateral block', description: 'Blockage right near the uterine opening can reflect temporary tubal spasm and may require confirmation. Confirmed bilateral tubal disease is typically discussed alongside IVF.' },
+                    { title: 'Hydrosalpinx (fluid-filled tube)', description: 'A swollen, fluid-filled tube can reduce embryo implantation rates even during IVF. Dr. Rashmi discusses whether addressing it before embryo transfer improves outcomes.' },
+                    { title: 'Uterine cavity filling defect', description: 'An irregular outline can point to a polyp, submucosal fibroid, or adhesions, usually confirmed with ultrasound, saline sonography, or hysteroscopy.' },
+                    { title: 'Uterine septum or shape variation', description: 'A congenital cavity shape difference that may be evaluated further if linked to miscarriage or implantation failure.' },
+                ]
+            },
+            {
+                kind: 'table',
+                heading: 'HSG vs. SSG vs. Laparoscopy: Comparing Tubal Tests',
+                intro: 'Not every patient needs the same tubal test. Here is how HSG compares with ultrasound-based SSG and keyhole laparoscopy.',
+                headers: ['Test', 'Imaging Method', 'What It Checks Best', 'Key Consideration'],
+                rows: [
+                    ['HSG (Hysterosalpingography)', 'Low-dose X-ray + iodine dye', 'Clear visual map of both fallopian tubes and uterine cavity shape', 'Outpatient (10 to 15 min); avoid if allergic to iodine contrast or pregnant.'],
+                    ['SSG / HyCoSy', 'Pelvic ultrasound + saline or contrast bubbles', 'Uterine lining, polyps, and tubal flow without X-ray radiation', 'Radiation-free alternative when iodine allergy is present or cavity detail is primary.'],
+                    ['Laparoscopy with Dye', 'Keyhole surgery under short general anaesthesia', 'Direct view of tubes plus endometriosis, ovarian cysts, and pelvic adhesions', 'Day-case surgery reserved when treatment (e.g. endometriosis or cyst removal) is also needed.'],
                 ]
             },
         ],
-        benefits: ['Checks tubal patency', 'Outpatient imaging', 'Shows the uterine cavity outline', 'Guides further evaluation'],
+        benefits: ['Checks both fallopian tubes in 10 to 15 min', 'Maps uterine cavity shape in one visit', 'Films reviewed directly by Dr. Rashmi Agrawal', 'Guides timed intercourse, IUI, or IVF cleanly'],
         faq: [
-            { q: 'Does an HSG hurt?', a: 'Cramping during contrast injection varies from person to person. Ask your treating team which pain medicine is appropriate for you and what to expect after the test.' },
-            { q: 'When should an HSG be scheduled?', a: 'Usually after menstrual bleeding has stopped and before ovulation, often around cycle days 6 to 11. The exact timing depends on your cycle and pregnancy assessment.' },
-            { q: 'Can I get pregnant naturally after an HSG?', a: 'Yes, if other fertility factors allow it. Some evidence suggests a temporary benefit after oil-based contrast in selected patients, but HSG does not guarantee conception or treat every tubal problem.' },
-            { q: 'What does a blocked fallopian tube on HSG mean for treatment?', a: 'It depends on where the apparent block is and whether it is confirmed. A proximal block may be caused by spasm. If tubal disease is confirmed, age, other fertility factors and the type of damage guide the choice between further evaluation, tubal treatment and IVF.' },
-            { q: 'Is HSG done under anaesthesia?', a: 'HSG is generally an outpatient test. Pain relief practices vary, and sedation may be offered in some settings. Ask your treating team what is planned for you.' },
-            { q: 'Can I drive myself home after an HSG?', a: 'Many patients can, but arrange a ride if you receive sedation or do not feel well afterwards. Follow the advice of the team performing the test.' },
+            { q: 'What is the full form of HSG test?', a: 'HSG stands for Hysterosalpingography (or hysterosalpingogram), an outpatient X-ray contrast test used to check whether the fallopian tubes are open and whether the uterine cavity has a normal shape.' },
+            { q: 'Does an HSG test hurt?', a: 'Most women feel brief period-like cramping for 1 to 2 minutes as the contrast dye enters the uterus, especially if a tube is narrowed or spasming. Discussing an approved pain reliever 30 to 60 minutes before the test helps keep discomfort manageable.' },
+            { q: 'When is the best cycle day to do an HSG test in Gurgaon?', a: 'HSG is usually scheduled on cycle days 6 to 11, after menstrual bleeding has completely finished and before ovulation occurs, so there is no risk of interfering with a very early pregnancy.' },
+            { q: 'How should I prepare for an HSG test?', a: 'Eat a light meal before your appointment, avoid unprotected intercourse from the end of your period until after the scan, carry prior ultrasound or fertility reports, and tell the team about any iodine allergy, pelvic pain, or vaginal discharge.' },
+            { q: 'How long does an HSG test take?', a: 'The X-ray imaging itself usually takes 10 to 15 minutes, with dye instillation lasting under 2 minutes. Plan around 45 to 60 minutes total at the clinic for check-in, preparation, and short observation afterwards.' },
+            { q: 'Can I get pregnant naturally after an HSG test?', a: 'Yes, if at least one fallopian tube is open and ovulation and sperm factors are healthy. Some studies note slightly higher natural conception rates in the months after tubal flushing in selected patients, though HSG is primarily diagnostic.' },
+            { q: 'What does a blocked fallopian tube on HSG mean?', a: 'Location matters. A blockage right at the uterine corner can sometimes be caused by temporary muscle spasm rather than permanent scarring and may need confirmation. If true bilateral tubal disease or hydrosalpinx is confirmed, Dr. Rashmi will discuss whether targeted tubal surgery or IVF gives the safest chance.' },
+            { q: 'What is the difference between HSG and SSG for fallopian tubes?', a: 'HSG uses a quick X-ray with iodine contrast dye to create a crisp silhouette of both tubes and the uterine cavity, whereas SSG uses pelvic ultrasound with saline or contrast bubbles and zero X-ray exposure. Your doctor chooses based on your history, allergy profile, and ultrasound findings.' },
         ],
         cta: {
-            heading: 'Start With a Clear Picture',
-            paragraph: 'An HSG gives us the clarity to recommend the right next step — timed intercourse, IUI, or IVF.',
-            primary: 'Book a Consultation',
+            heading: 'Book Your HSG Evaluation in Gurgaon',
+            paragraph: 'Bring your cycle dates and prior scan reports to Sector 27, Gurgaon, and get clear answers on your tubes and next fertility step.',
+            primary: 'Book an HSG Consultation',
+            secondary: 'WhatsApp Reports: +91 98117 75369',
         },
     },
     'hysteroscopy-laparoscopy': {
@@ -800,6 +835,40 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
                                         </div>
                                     );
                                 }
+                                if (section.kind === 'table') {
+                                    return (
+                                        <div key={si} className="mb-12">
+                                            <h2 className="text-2xl md:text-3xl font-black text-slate-900 mb-4">{section.heading}</h2>
+                                            {section.intro && (
+                                                <p className="text-slate-600 text-base md:text-lg leading-relaxed mb-6">{section.intro}</p>
+                                            )}
+                                            <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+                                                <table className="w-full border-collapse text-left text-sm md:text-base">
+                                                    <thead>
+                                                        <tr className="bg-slate-50">
+                                                            {section.headers.map((header, hi) => (
+                                                                <th key={hi} className="border-b border-slate-200 px-5 py-3.5 font-bold text-slate-900">
+                                                                    {header}
+                                                                </th>
+                                                            ))}
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        {section.rows.map((row, ri) => (
+                                                            <tr key={ri} className="odd:bg-white even:bg-slate-50/60">
+                                                                {row.map((cell, ci) => (
+                                                                    <td key={ci} className={`border-b border-slate-100 px-5 py-3.5 align-top ${ci === 0 ? 'font-semibold text-slate-900' : 'text-slate-600'}`}>
+                                                                        {cell}
+                                                                    </td>
+                                                                ))}
+                                                            </tr>
+                                                        ))}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    );
+                                }
                                 if (section.kind === 'cost') {
                                     return (
                                         <div key={si} className="mb-12 bg-pink-50 border border-pink-100 rounded-3xl p-8">
@@ -811,9 +880,17 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
                                 return null;
                             })}
                             {slug === 'hsg' && (
-                                <div className="mb-12 space-y-4 text-slate-600 text-base md:text-lg leading-relaxed">
+                                <div className="mb-12 space-y-5 text-slate-600 text-base md:text-lg leading-relaxed">
                                     <h2 className="text-2xl md:text-3xl font-black text-slate-900">What happens after your HSG?</h2>
-                                    <p>The report is one part of a fertility assessment. If the tubes appear open, the next discussion may include ovulation and semen testing. If a block is suspected, its location and whether it needs confirmation matter before choosing treatment. <Link href="/treatments/iui" className="text-pink-700 underline">IUI</Link> usually requires at least one functioning tube; <Link href="/treatments/ivf" className="text-pink-700 underline">IVF</Link> bypasses the tubes and may be appropriate when significant tubal disease is confirmed.</p>
+                                    <p>The report is one part of a complete fertility assessment. If both tubes appear open, the next step usually reviews ovulation timing, AMH, and semen analysis. If a blockage is suspected, its exact location and whether it needs confirmation guide your treatment plan. <Link href="/treatments/iui" className="text-pink-700 underline">IUI</Link> generally requires at least one healthy open tube, <Link href="/treatments/hysteroscopy-laparoscopy" className="text-pink-700 underline">hysteroscopy or laparoscopy</Link> may address cavity findings or endometriosis, and <Link href="/treatments/ivf" className="text-pink-700 underline">IVF</Link> bypasses the tubes directly when significant bilateral tubal disease is confirmed.</p>
+                                    <div className="rounded-2xl border border-slate-200 bg-white p-6">
+                                        <h3 className="text-lg font-bold text-slate-900 mb-3">Related Tubal &amp; Fertility Guides</h3>
+                                        <ul className="space-y-2 text-base">
+                                            <li><Link href="/blog/hsg-test-painful-procedure-preparation-results" className="text-pink-700 underline">HSG Test: Is It Painful? Procedure, Preparation and Results</Link></li>
+                                            <li><Link href="/blog/ssg-test-fallopian-tubes-procedure-pain-results" className="text-pink-700 underline">SSG Test for Fallopian Tubes: Procedure, Pain and HSG Difference</Link></li>
+                                            <li><Link href="/blog/blocked-fallopian-tubes-can-you-get-pregnant" className="text-pink-700 underline">Blocked Fallopian Tubes: Can You Still Get Pregnant?</Link></li>
+                                        </ul>
+                                    </div>
                                     <p className="text-sm">Clinical reference: <a href="https://www.asrm.org/practice-guidance/practice-committee-documents/fertility-evaluation-of-infertile-women-a-committee-opinion-2026/" className="text-pink-700 underline" target="_blank" rel="noopener noreferrer">ASRM fertility evaluation guidance</a>.</p>
                                 </div>
                             )}
